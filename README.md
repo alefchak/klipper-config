@@ -32,3 +32,13 @@ On the Pi, this repo is checked out at `~/klipper_config` (also reachable as `~/
    Skip the `ln` command if the link already exists.
 
 4. Restart Moonraker.
+
+## UAS is turned off
+
+UAS (a faster USB storage mode) is turned off for the Pi's USB-SATA adapter, because some JMicron adapters handle it badly. This is set at the start of `/boot/cmdline.txt`, which must stay on one line:
+
+```
+usb-storage.quirks=152d:1561:u
+```
+
+That file is not in this repo, so add the setting again after reinstalling the Pi.
